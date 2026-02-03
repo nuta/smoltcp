@@ -1011,6 +1011,7 @@ impl InterfaceInner {
         // note: no need to use `self.is_broadcast()` to check for subnet-local broadcast addrs
         //       here because `in_same_network` will already return true.
         if self.in_same_network(addr) || addr.is_broadcast() {
+            net_debug!("route: sending directly to {}", addr);
             return Some(*addr);
         }
 

@@ -149,7 +149,7 @@ impl Routes {
     pub(crate) fn lookup(&self, addr: &IpAddress, timestamp: Instant) -> Option<IpAddress> {
         assert!(addr.is_unicast());
 
-        self.storage
+        let result = self.storage
             .iter()
             // Keep only matching routes
             .filter(|route| {
@@ -162,7 +162,13 @@ impl Routes {
             })
             // pick the most specific one (highest prefix_len)
             .max_by_key(|route| route.cidr.prefix_len())
-            .map(|route| route.via_router)
+            .map(|route| route.via_router);
+
+        if let Some(result) = result {
+            net_debug!("route: lookup result: {}", result);
+        }
+
+        result
     }
 }
 
