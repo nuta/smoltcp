@@ -585,7 +585,7 @@ impl<'a> Socket<'a> {
             router: None,
             subnet_mask: None,
             relay_agent_ip: Ipv4Address::UNSPECIFIED,
-            broadcast: false,
+            broadcast: true,
             requested_ip: None,
             client_identifier: Some(ethernet_addr),
             server_identifier: None,
